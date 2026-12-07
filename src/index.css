@@ -1,0 +1,346 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-hand: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 12% 18%, rgb(255 214 153 / 0.35) 0 6%, transparent 7%),
+    radial-gradient(circle at 86% 12%, rgb(255 231 186 / 0.25) 0 4%, transparent 5%),
+    radial-gradient(circle at 78% 78%, rgb(255 200 140 / 0.18) 0 9%, transparent 10%),
+    radial-gradient(ellipse at 50% 120%, #8a5a36 0%, #4a2f1e 55%, #2a1b12 100%);
+  color: #2b2118;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Tile: --s is the per-round tile scale */
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  touch-action: none;
+  outline: none;
+  transition: opacity 140ms ease;
+}
+.tile.is-animating {
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    opacity 140ms ease;
+}
+.tile-lift {
+  display: flex;
+  align-items: center;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.tile.is-dragging .tile-lift {
+  transform: scale(1.07) rotate(-2deg);
+  filter: drop-shadow(0 calc(14px * var(--s)) calc(16px * var(--s)) rgb(40 25 10 / 0.3));
+}
+.tile:focus-visible .tile-face {
+  outline: calc(3px * var(--s)) solid #6b8afd;
+  outline-offset: calc(3px * var(--s));
+}
+
+.tile-face {
+  position: relative;
+  width: calc(56px * var(--s));
+  height: calc(72px * var(--s));
+  border-radius: calc(11px * var(--s));
+  background: linear-gradient(180deg, #fffaf0 0%, #f4e6cc 100%);
+  box-shadow:
+    inset 0 calc(-3px * var(--s)) 0 rgb(170 130 80 / 0.25),
+    0 calc(3px * var(--s)) 0 #d6c19b,
+    0 calc(7px * var(--s)) calc(14px * var(--s)) rgb(60 40 20 / 0.22);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: grab;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: calc(40px * var(--s));
+  color: #3b2d20;
+}
+.tile.is-dragging .tile-face {
+  cursor: grabbing;
+}
+.tile-face.is-typed {
+  background: linear-gradient(180deg, #f3f7ff 0%, #dde8fb 100%);
+  box-shadow:
+    inset 0 calc(-3px * var(--s)) 0 rgb(80 110 170 / 0.2),
+    0 calc(3px * var(--s)) 0 #b7c8e6,
+    0 calc(7px * var(--s)) calc(14px * var(--s)) rgb(30 40 70 / 0.2);
+  color: #23324d;
+}
+.tile-face.is-success {
+  background: linear-gradient(180deg, #f1fff6 0%, #cdeed9 100%);
+  box-shadow:
+    0 calc(3px * var(--s)) 0 #8fcfa9,
+    0 calc(7px * var(--s)) calc(14px * var(--s)) rgb(20 80 40 / 0.2);
+  color: #1d5235;
+}
+.tile-space {
+  color: rgb(59 45 32 / 0.28);
+  font-size: calc(30px * var(--s));
+}
+
+.glyph {
+  display: block;
+  line-height: 1;
+}
+.glyph.roll-next {
+  animation: roll-next 160ms ease-out;
+}
+.glyph.roll-prev {
+  animation: roll-prev 160ms ease-out;
+}
+@keyframes roll-next {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+@keyframes roll-prev {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+}
+
+/* Side dial: a lock cylinder seen from the front */
+.dial {
+  position: relative;
+  width: calc(18px * var(--s));
+  height: calc(62px * var(--s));
+  margin-left: calc(-2px * var(--s));
+  border-radius: 0 calc(8px * var(--s)) calc(8px * var(--s)) 0;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, transparent 28%, transparent 72%, rgb(0 0 0 / 0.45) 100%),
+    linear-gradient(90deg, #5c432a 0%, #a8875b 45%, #c9a874 55%, #5a412a 100%);
+  box-shadow: 0 calc(4px * var(--s)) calc(8px * var(--s)) rgb(40 25 10 / 0.25);
+  cursor: ns-resize;
+  overflow: hidden;
+  touch-action: none;
+}
+.dial::before,
+.dial::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(3px * var(--s));
+  background: repeating-linear-gradient(180deg, rgb(0 0 0 / 0.35) 0 calc(2px * var(--s)), transparent calc(2px * var(--s)) calc(5px * var(--s)));
+}
+.dial::before {
+  left: 0;
+}
+.dial::after {
+  right: 0;
+}
+.dial-stack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(3px * var(--s));
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff4dc;
+  pointer-events: none;
+}
+.dial-stack .peek {
+  font-size: calc(10px * var(--s));
+  opacity: 0.55;
+}
+.dial-stack .current {
+  font-size: calc(12px * var(--s));
+  padding: calc(2px * var(--s)) 0;
+  width: 100%;
+  text-align: center;
+  background: rgb(255 244 220 / 0.18);
+  border-top: calc(1px * var(--s)) solid rgb(255 244 220 / 0.4);
+  border-bottom: calc(1px * var(--s)) solid rgb(255 244 220 / 0.4);
+}
+
+/* Laptop */
+.lid {
+  border-radius: 38px 38px 18px 18px;
+  background: linear-gradient(180deg, #26262a 0%, #18181b 100%);
+  box-shadow:
+    inset 0 0 0 2px #3a3a40,
+    0 30px 60px rgb(0 0 0 / 0.45);
+}
+.screen {
+  background:
+    radial-gradient(ellipse at 50% 0%, #ffffff 0%, transparent 60%),
+    linear-gradient(180deg, #f7f4ee 0%, #ece6db 100%);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.deck {
+  border-radius: 20px 20px 60px 60px;
+  background: linear-gradient(180deg, #c9c9ce 0%, #b4b4ba 55%, #a3a3aa 100%);
+  box-shadow:
+    inset 0 2px 0 #e6e6ea,
+    0 40px 60px rgb(0 0 0 / 0.4);
+}
+.keycap {
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2a2a2e 0%, #1c1c1f 100%);
+  box-shadow:
+    inset 0 -4px 0 #0c0c0e,
+    0 3px 0 #77777d;
+  color: #f2f2f4;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 34px;
+  transition: transform 70ms ease, box-shadow 70ms ease, background 70ms ease;
+  cursor: pointer;
+}
+.keycap:hover {
+  background: linear-gradient(180deg, #333338 0%, #232327 100%);
+}
+.keycap.is-pressed {
+  transform: translateY(4px);
+  background: linear-gradient(180deg, #3d4a6b 0%, #2a3554 100%);
+  box-shadow:
+    inset 0 -1px 0 #0c0c0e,
+    0 0 0 3px #8fb0ff;
+}
+.keycap.is-on {
+  box-shadow:
+    inset 0 -4px 0 #0c0c0e,
+    0 0 0 3px #8fb0ff;
+}
+
+.ghost-tile {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  animation: ghost-rise 520ms cubic-bezier(0.3, 0, 0.6, 1) forwards;
+}
+@keyframes ghost-rise {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -80%) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -900%) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.input-area {
+  border: 4px dotted #b8ad9c;
+  border-radius: 30px;
+  background: rgb(255 255 255 / 0.45);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.input-area.is-hot {
+  border-color: #6b8afd;
+  background: rgb(107 138 253 / 0.07);
+}
+.input-area.is-success {
+  border-style: solid;
+  border-color: #3aa76d;
+  background: rgb(58 167 109 / 0.08);
+}
+.input-area.is-timeout {
+  border-color: #d4c9b8;
+  background: rgb(0 0 0 / 0.03);
+}
+.input-area.is-shaking {
+  animation: shake 380ms ease;
+  border-color: #e0604f;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-14px);
+  }
+  40% {
+    transform: translateX(12px);
+  }
+  60% {
+    transform: translateX(-8px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.camera {
+  transition: transform 520ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hud-glass {
+  background: rgb(20 14 10 / 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 236 210 / 0.16);
+  color: #fdf1df;
+}
+.look-nudge {
+  animation: nudge 1.8s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.sticky-note {
+  background: linear-gradient(180deg, #fff59a 0%, #ffe86b 100%);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.3);
+  transform: rotate(3deg);
+}
+
+.pulse-red {
+  animation: pulse-red 0.5s ease-in-out infinite alternate;
+}
+@keyframes pulse-red {
+  to {
+    opacity: 0.55;
+  }
+}
+
+.pop-in {
+  animation: pop-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes pop-in {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
