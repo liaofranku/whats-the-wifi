@@ -4,7 +4,7 @@ A browser prototype of a café minigame. A customer hands you their laptop with 
 
 ![Four customers: a homophone, lookalike digits, swapped letters with a missed first try, and a missing letter typed on the keyboard](docs/showcase.gif)
 
-**Play it in your browser:** [game only](https://stackblitz.com/github/liaofranku/whats-the-wifi?embed=1&view=preview&hideNavigation=1) or [with the code](https://stackblitz.com/github/liaofranku/whats-the-wifi) on StackBlitz. The first load installs packages in your browser, so give it a few seconds. Works best in Chrome or Edge on a desktop.
+**Play it:** [liaofranku.github.io/whats-the-wifi](https://liaofranku.github.io/whats-the-wifi/). To read or tinker with the code in your browser, open it [on StackBlitz](https://stackblitz.com/github/liaofranku/whats-the-wifi); the first load installs packages, so give it a few seconds. Both work best in Chrome or Edge on a desktop.
 
 Each letter they typed is a tile inside a dotted password box:
 
@@ -37,6 +37,8 @@ npm run dev
 Then open http://127.0.0.1:4317.
 
 Other scripts: `npm run build` (typecheck and production build), `npm run lint`.
+
+To publish the game to GitHub Pages, run `npm run deploy:pages`. It builds the game and pushes `dist` to the `gh-pages` branch, which GitHub serves at the link above.
 
 To re-record `docs/showcase.gif`, start the dev server, then run `npm run record:gif`. It needs Chrome and ffmpeg (set `CHROME_PATH` if Chrome isn't at `/usr/local/bin/google-chrome`). The script plays four cherry-picked customers on a virtual clock, so the GIF is smooth even on a slow machine, and plays back at 1.25x.
 
