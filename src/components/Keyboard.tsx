@@ -4,6 +4,7 @@ import { FACE_H, FACE_W } from '../game/layout'
 export type Ghost = { id: number; keyId: string; char: string }
 
 type Props = {
+  enabled: boolean
   shift: boolean
   pressedKey: string | null
   ghosts: Ghost[]
@@ -19,7 +20,7 @@ const ROWS: { keys: string[]; indent: number }[] = [
   { keys: ['shift', ...'zxcvbnm'], indent: 0 },
 ]
 
-export function Keyboard({ shift, pressedKey, ghosts, onKey }: Props) {
+export function Keyboard({ enabled, shift, pressedKey, ghosts, onKey }: Props) {
   const label = (k: string) => (k.length === 1 && shift ? k.toUpperCase() : k)
 
   const key = (k: string, width = K) => {
@@ -32,6 +33,7 @@ export function Keyboard({ shift, pressedKey, ghosts, onKey }: Props) {
       <button
         key={k}
         type="button"
+        tabIndex={enabled ? 0 : -1}
         className={className}
         style={{ width, height: K, fontSize: isShift || isSpace ? 22 : undefined }}
         onPointerDown={(e) => {
@@ -55,7 +57,7 @@ export function Keyboard({ shift, pressedKey, ghosts, onKey }: Props) {
   }
 
   return (
-    <div className="flex flex-col items-center" style={{ gap: GAP }}>
+    <div className="flex flex-col items-center" style={{ gap: GAP, pointerEvents: enabled ? undefined : 'none' }} aria-hidden={!enabled}>
       {ROWS.map((row, i) => (
         <div key={i} className="flex" style={{ gap: GAP, marginLeft: row.indent }}>
           {row.keys.map((k) => key(k, k === 'shift' ? K * 1.6 : K))}

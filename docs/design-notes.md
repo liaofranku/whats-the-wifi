@@ -35,7 +35,10 @@ Notes to share. Based on Rooi's "What's the Wifi?" devlog post (Patreon, Nov 19 
 - Each letter is a free-floating tile. There are no slots. A tile counts if its centre is inside the box, and counted tiles are read left to right. Uncounted tiles are translucent.
 - **Tile design:** a cream letter face (the drag handle) with a brass dial on its right side, like one wheel of a letter lock seen from the front. The dial shows the current letter in a window, with the previous and next letters peeking above and below.
 - **The dial ring is short:** the letter, its other case, lookalikes, and neighbouring keys (at most 8). Real word locks also have about 10 letters per wheel. A short ring keeps rolling fast and makes the dial a hint about plausible mix-ups. Any letter not on the ring comes from the keyboard.
-- The customer's keyboard sits below the screen, the same width as the lid, and is always visible. Clicked keys sink in and a tile floats up into the screen. Typing on your real keyboard does the same. New tiles land under the box (uncounted, no dial).
+- The customer's keyboard sits below the screen, the same width as the lid. Only a blurred strip of it peeks out, and its keys can't be clicked until you look down.
+- Click anywhere below the screen to look down (the camera pans). Click the strip of screen still visible above the keyboard to look back up. The timer keeps running, so adding letters costs time.
+- Clicked keys sink in and a tile floats up into the screen. New tiles land under the box (uncounted, no dial).
+- The player's real keyboard can't add tiles, because that made new letters too cheap. Enter still submits.
 - On Enter, counted tiles snap into a row (about 260 ms), then the check runs. A wrong answer shakes the box and you can keep editing. A right answer connects the wifi icon.
 - Time limit: 10 s + 1.5 s per required edit, capped at 20 s.
 - Outside the laptop, a speech bubble shows the customer's excuse and a sticky note shows today's password.
@@ -51,8 +54,8 @@ Notes to share. Based on Rooi's "What's the Wifi?" devlog post (Patreon, Nov 19 
 
 ## Parked for later
 
-- Use the player's real keyboard as the primary input, instead of the on-screen one. (Both work now.)
-- Bring back looking down: the keyboard sits off-screen and the camera pans down to it while the timer keeps running, so adding letters costs attention. This was in the first prototype and has been removed for now. References: the camera tablet in Five Nights at Freddy's, and the desk-and-window split in Papers, Please.
+- Use the player's real keyboard as input. Tried and removed: it made new letters too cheap. It could return with a cost, such as only while looking down.
+- References for the look-down physicality: the camera tablet in Five Nights at Freddy's, the desk-and-window split in Papers, Please, and looking between the table and the room in Inscryption.
 - Replace tiles with a real text input that the player corrects by clicking, highlighting, arrow keys, and typing.
 - Use fixed slots that tiles fall into, instead of free positioning. Easier, less fiddly.
 - Limit swaps or actions instead of time, like [Waffle](https://wafflegame.net/) (15 swaps, stars for swaps left over).

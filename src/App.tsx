@@ -5,7 +5,7 @@ import { timeLimitFor } from './game/editDistance'
 import { BEZEL, DECK_H, DECK_W, LID_H, LID_W, WORLD_H, WORLD_W, clampToScreen, tileScaleFor } from './game/layout'
 import { DAYS } from './game/puzzles'
 import { alignRow, countedTiles, tileChar, tilesFromAttempt, typedTile, type Tile } from './game/tiles'
-import { useFitWorld } from './hooks/useFitWorld'
+import { useCamera, type View } from './hooks/useCamera'
 
 type Phase = 'intro' | 'round' | 'dayEnd' | 'done'
 type Result = { name: string; attempt: string; ok: boolean; tries: number }
@@ -29,6 +29,8 @@ export default function App() {
   const [message, setMessage] = useState<string | null>(null)
   const [endsAt, setEndsAt] = useState(0)
   const [stoppedAt, setStoppedAt] = useState<number | null>(null)
+  const [view, setView] = useState<View>('screen')
+  const [newSinceLookDown, setNewSinceLookDown] = useState(0)
   const [shift, setShift] = useState(false)
   const [pressedKey, setPressedKey] = useState<string | null>(null)
   const [ghosts, setGhosts] = useState<Ghost[]>([])
@@ -48,7 +50,7 @@ export default function App() {
   const zCounter = useRef(0)
   const timers = useRef<number[]>([])
 
-  const fit = useFitWorld()
+  const camera = useCamera(view)
   const day = DAYS[dayIndex]
   const customer = day.customers[customerIndex]
 
@@ -82,6 +84,8 @@ export default function App() {
     setDragId(null)
     setMessage(null)
     setShaking(false)
+    setView('screen')
+    setNewSinceLookDown(0)
     setShift(false)
     setGhosts([])
     setEndsAt(performance.now() + timeLimitFor(attempt, DAYS[d].password) * 1000)
@@ -106,6 +110,7 @@ export default function App() {
   const timeOut = () => {
     setStatus('timeout')
     setStoppedAt(performance.now())
+    setView('screen')
     setDragId(null)
     setMessage('Out of time. They gave up and hotspotted off their phone.')
     finishRound(false)
@@ -121,6 +126,7 @@ export default function App() {
     const { day: d } = roundRef.current
     const counted = countedTiles(tilesRef.current)
     const aligned = new Map(alignRow(counted, scale).map((t) => [t.id, t]))
+    setView('screen')
     setTiles((ts) => ts.map((t) => aligned.get(t.id) ?? t))
     setAligning(true)
     setStatus('checking')
@@ -150,17 +156,18 @@ export default function App() {
     later(() => setPressedKey((p) => (p === keyId ? null : p)), 130)
   }
 
-  const pressKey = (keyId: string, typed?: string) => {
-    if (statusRef.current !== 'playing') return
+  const pressKey = (keyId: string) => {
+    if (statusRef.current !== 'playing' || view !== 'keyboard') return
     flashKey(keyId)
     if (keyId === 'shift') {
       setShift((s) => !s)
       return
     }
-    const char = typed ?? (keyId === 'space' ? ' ' : shift ? keyId.toUpperCase() : keyId)
-    if (typed === undefined && shift) setShift(false)
+    const char = keyId === 'space' ? ' ' : shift ? keyId.toUpperCase() : keyId
+    if (shift) setShift(false)
     const tile = typedTile(char, typedCountRef.current++, scale, ++zCounter.current)
     setTiles((ts) => [...ts, tile])
+    setNewSinceLookDown((n) => n + 1)
     const id = ghostId.current++
     setGhosts((g) => [...g, { id, keyId, char }])
     later(() => setGhosts((g) => g.filter((x) => x.id !== id)), 560)
@@ -194,12 +201,12 @@ export default function App() {
     if (e.key === 'Enter') {
       e.preventDefault()
       submit()
-      return
     }
-    if (/^[a-zA-Z0-9 ]$/.test(e.key)) {
-      e.preventDefault()
-      pressKey(e.key === ' ' ? 'space' : e.key.toLowerCase(), e.key)
-    }
+  }
+
+  const lookDown = () => {
+    setNewSinceLookDown(0)
+    setView('keyboard')
   }
   const keyHandler = useRef(handleKey)
   useEffect(() => {
@@ -215,7 +222,7 @@ export default function App() {
 
   return (
     <div className="relative h-full w-full overflow-clip">
-      <div className="absolute left-0 top-0 origin-top-left" style={{ width: WORLD_W, height: WORLD_H, transform: fit.transform, touchAction: 'none' }}>
+      <div className="camera absolute left-0 top-0 origin-top-left" style={{ width: WORLD_W, height: WORLD_H, transform: camera.transform, touchAction: 'none' }}>
         <div className="lid absolute" style={{ left: lidLeft, top: 0, width: LID_W, height: LID_H }}>
           <div className="absolute left-1/2 top-[13px] h-[8px] w-[8px] -translate-x-1/2 rounded-full bg-[#0d0d10] ring-2 ring-[#2c2c31]" />
           <div className="absolute" style={{ left: BEZEL, top: BEZEL }}>
@@ -248,16 +255,36 @@ export default function App() {
             />
           </div>
         </div>
-        <div className="deck absolute flex justify-center pt-[30px]" style={{ left: 0, top: LID_H, width: DECK_W, height: DECK_H }}>
+        <div className={`deck absolute flex justify-center pt-[30px] ${view === 'keyboard' ? '' : 'is-dormant'}`} style={{ left: 0, top: LID_H, width: DECK_W, height: DECK_H }}>
           <div className="absolute left-1/2 top-0 h-[10px] w-[300px] -translate-x-1/2 rounded-b-[10px] bg-[#9c9ca3]" />
-          <Keyboard shift={shift} pressedKey={pressedKey} ghosts={ghosts} onKey={(k) => pressKey(k)} />
+          <Keyboard enabled={view === 'keyboard'} shift={shift} pressedKey={pressedKey} ghosts={ghosts} onKey={pressKey} />
         </div>
       </div>
 
-      <Hud dayIndex={dayIndex} customerIndex={customerIndex} customerName={customer.name} line={phase === 'round' ? customer.line : null} password={day.password} compact={fit.compact} />
+      <Hud dayIndex={dayIndex} customerIndex={customerIndex} customerName={customer.name} line={phase === 'round' && view === 'screen' ? customer.line : null} password={day.password} compact={camera.compact} />
 
-      {fit.portrait && (
-        <p className="hud-glass fixed bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-2 text-xs">Turn your phone sideways for a bigger laptop.</p>
+      {phase === 'round' && view === 'screen' && (
+        <button type="button" aria-label="Look down at the keyboard" onClick={lookDown} className="look-zone fixed inset-x-0 bottom-0 grid place-items-center" style={{ top: camera.seamY }}>
+          <span className="look-hint hud-glass flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium">
+            <Chevron /> Look down
+          </span>
+        </button>
+      )}
+      {phase === 'round' && view === 'keyboard' && (
+        <button type="button" aria-label="Look up at the screen" onClick={() => setView('screen')} className="look-zone is-up fixed inset-x-0 top-0 flex items-end justify-center pb-4" style={{ height: camera.seamY }}>
+          <span className="look-hint hud-glass flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium">
+            <Chevron up /> Look up
+            {newSinceLookDown > 0 && (
+              <span key={newSinceLookDown} className="pop-in rounded-full bg-[#8fb0ff] px-2 py-0.5 text-[11px] font-semibold text-[#14203d]">
+                +{newSinceLookDown} {newSinceLookDown === 1 ? 'tile' : 'tiles'}
+              </span>
+            )}
+          </span>
+        </button>
+      )}
+
+      {camera.portrait && (
+        <p className="hud-glass pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-2 text-xs">Turn your phone sideways for a bigger laptop.</p>
       )}
 
       {phase !== 'round' && (
@@ -327,7 +354,7 @@ function Card(props: { phase: Phase; dayIndex: number; results: Result[]; totals
                 <b className="font-semibold text-[#2b2118]">Remove</b> a letter by dragging it out of the dotted box.
               </li>
               <li>
-                <b className="font-semibold text-[#2b2118]">Add</b> a letter with the keyboard below, or your own.
+                <b className="font-semibold text-[#2b2118]">Add</b> a letter by clicking below the screen to look down at the keyboard.
               </li>
             </ul>
           </>
@@ -372,5 +399,13 @@ function Card(props: { phase: Phase; dayIndex: number; results: Result[]; totals
         </button>
       </div>
     </div>
+  )
+}
+
+function Chevron({ up = false }: { up?: boolean }) {
+  return (
+    <svg className={up ? 'rotate-180' : ''} width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }
