@@ -1,5 +1,4 @@
 import { DAYS } from '../game/puzzles'
-import { STYLES, type StyleId } from '../game/styles'
 import { DAY_NAMES, type Game } from '../game/useGame'
 
 
@@ -141,18 +140,6 @@ export function Card({ game }: { game: Game }) {
           <span className="ml-2 text-sm opacity-60">↵</span>
         </button>
       </div>
-    </div>
-  )
-}
-
-export function StyleSwitcher({ value, onChange }: { value: StyleId; onChange: (s: StyleId) => void }) {
-  return (
-    <div className="ui-switcher fixed bottom-3 right-3 z-40 flex gap-1 p-1" role="radiogroup" aria-label="Art style">
-      {STYLES.map((s) => (
-        <button key={s.id} type="button" role="radio" aria-checked={value === s.id} onClick={() => onChange(s.id)} className={`px-2.5 py-1 text-xs ${value === s.id ? 'is-on' : ''}`}>
-          {s.label}
-        </button>
-      ))}
     </div>
   )
 }

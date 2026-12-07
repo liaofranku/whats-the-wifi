@@ -216,6 +216,10 @@ export function useGame() {
     }
   }
 
+  useEffect(() => {
+    if (import.meta.env.DEV) Object.assign(window, { __startRound: startRound })
+  })
+
   const handleKey = (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.key !== 'Enter') return
     e.preventDefault()

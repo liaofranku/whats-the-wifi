@@ -2,6 +2,8 @@
 
 A browser prototype of a café minigame. A customer hands you their laptop with their failed attempt at the wifi password, and you fix it before the timer runs out.
 
+![Four customers: a homophone, lookalike digits, swapped letters with a missed first try, and a missing letter typed on the keyboard](docs/showcase.gif)
+
 Each letter they typed is a tile inside a dotted password box:
 
 - **Drag** a tile to move it. Tiles can go anywhere on the screen.
@@ -14,11 +16,11 @@ The password stays the same all day and changes each day. The prototype has thre
 
 ## Art styles
 
-Switch styles with the picker in the bottom-right corner, or with `?style=` in the URL. The game state carries over when you switch.
+The game runs in the 3D style. The earlier styles are still reachable with `?style=` in the URL, for comparison.
 
-- `cozy` (default): flat pastel illustration with thick brown outlines, a sunny café wall behind the laptop.
+- `3d` (default): a low-poly café scene in three.js, rendered at low resolution and scaled up without smoothing for a chunky pixel look. The screen and key letters render at full resolution so they stay readable. Looking down tilts the camera to the 3D keyboard.
+- `cozy`: flat pastel illustration with thick brown outlines, a sunny café wall behind the laptop.
 - `pixel`: 2D pixel art, a rainy night café with hard pixel outlines and a pixel font.
-- `3d`: a low-poly café scene in three.js, rendered at low resolution and scaled up without smoothing for a chunky pixel look. The screen and key letters render at full resolution so they stay readable. Looking down tilts the camera to the 3D keyboard.
 - `classic`: the first prototype's look.
 
 ## Run locally
@@ -33,6 +35,8 @@ npm run dev
 Then open http://127.0.0.1:4317.
 
 Other scripts: `npm run build` (typecheck and production build), `npm run lint`.
+
+To re-record `docs/showcase.gif`, start the dev server, then run `npm run record:gif`. It needs Chrome and ffmpeg (set `CHROME_PATH` if Chrome isn't at `/usr/local/bin/google-chrome`). The script plays four cherry-picked customers on a virtual clock, so the GIF is smooth even on a slow machine, and plays back at 1.25x.
 
 ## Where things live
 

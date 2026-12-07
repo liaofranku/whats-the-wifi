@@ -45,7 +45,7 @@ Notes to share. Based on Rooi's "What's the Wifi?" devlog post (Patreon, Nov 19 
 
 ## Art style variations
 
-All four share one game. Switch with the picker in the corner or `?style=`.
+All four share one game. 3D pixel is the chosen direction and the default; the others stay reachable with `?style=cozy`, `?style=pixel`, or `?style=classic`.
 
 - **Cozy** (default): flat pastel fills, thick brown outlines, flat offset shadows, rounded type (Fredoka). Sunny café wall, window, shelf, pendant lamp. Closest to Unpacking or A Little to the Left.
 - **Pixel**: 2D pixel art. Hard outlines with notched corners, pixel font (Pixelify Sans), rainy night café with a neon sign. Closest to Coffee Talk.

@@ -332,8 +332,7 @@ body {
 /* Overlay and screen UI, original look. Themes override these. */
 .hud-glass,
 .ui-chip,
-.ui-hint,
-.ui-switcher {
+.ui-hint {
   background: rgb(20 14 10 / 0.62);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -474,20 +473,6 @@ body {
   color: #14203d;
   font-size: 11px;
   font-weight: 600;
-}
-.ui-switcher {
-  border-radius: 999px;
-}
-.ui-switcher button {
-  border-radius: 999px;
-  font-weight: 500;
-  color: inherit;
-  opacity: 0.75;
-}
-.ui-switcher button.is-on {
-  background: #fdf1df;
-  color: #2b2118;
-  opacity: 1;
 }
 
 .countdown {

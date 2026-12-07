@@ -20,8 +20,7 @@
 }
 
 [data-theme='cozy'] .ui-chip,
-[data-theme='cozy'] .ui-hint,
-[data-theme='cozy'] .ui-switcher {
+[data-theme='cozy'] .ui-hint {
   background: var(--cream);
   border: 3px solid var(--ink);
   color: var(--ink);
@@ -138,10 +137,6 @@
 [data-theme='cozy'] .ui-badge {
   background: var(--sky);
   border: 2px solid var(--ink);
-  color: var(--ink);
-}
-[data-theme='cozy'] .ui-switcher button.is-on {
-  background: var(--butter);
   color: var(--ink);
 }
 

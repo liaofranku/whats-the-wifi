@@ -28,10 +28,8 @@
 /* outline(c) via box-shadow: 4 sides, corners left open for the notched pixel look */
 [data-theme='pixel'] .ui-chip,
 [data-theme='pixel'] .ui-hint,
-[data-theme='pixel'] .ui-switcher,
 [data-theme='pixel3d'] .ui-chip,
-[data-theme='pixel3d'] .ui-hint,
-[data-theme='pixel3d'] .ui-switcher {
+[data-theme='pixel3d'] .ui-hint {
   background: var(--px-plum);
   border: none;
   border-radius: 0;
@@ -43,15 +41,6 @@
     calc(-1 * var(--px)) 0 0 0 var(--px-ink),
     var(--px) 0 0 0 var(--px-ink),
     0 calc(3 * var(--px)) 0 0 rgb(0 0 0 / 0.35);
-}
-[data-theme='pixel'] .ui-switcher button,
-[data-theme='pixel3d'] .ui-switcher button {
-  border-radius: 0;
-}
-[data-theme='pixel'] .ui-switcher button.is-on,
-[data-theme='pixel3d'] .ui-switcher button.is-on {
-  background: var(--px-amber);
-  color: var(--px-ink);
 }
 [data-theme='pixel'] .ui-chip-eyebrow,
 [data-theme='pixel'] .ui-bubble-name,

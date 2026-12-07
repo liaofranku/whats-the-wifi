@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Card, StyleSwitcher } from './components/Overlays'
+import { Card } from './components/Overlays'
 import { STYLES, type StyleId } from './game/styles'
 import { useGame } from './game/useGame'
 import { DomView } from './views/DomView'
@@ -10,18 +10,15 @@ const THEME_ATTR: Record<StyleId, string> = { classic: 'classic', cozy: 'cozy', 
 
 function initialStyle(): StyleId {
   const param = new URLSearchParams(window.location.search).get('style')
-  return STYLES.some((s) => s.id === param) ? (param as StyleId) : 'cozy'
+  return STYLES.some((s) => s.id === param) ? (param as StyleId) : '3d'
 }
 
 export default function App() {
   const game = useGame()
-  const [style, setStyle] = useState<StyleId>(initialStyle)
+  const [style] = useState<StyleId>(initialStyle)
 
   useEffect(() => {
     document.documentElement.dataset.theme = THEME_ATTR[style]
-    const url = new URL(window.location.href)
-    url.searchParams.set('style', style)
-    window.history.replaceState(null, '', url)
   }, [style])
 
   return (
@@ -34,7 +31,6 @@ export default function App() {
         <DomView game={game} theme={style} />
       )}
       <Card game={game} />
-      <StyleSwitcher value={style} onChange={setStyle} />
     </>
   )
 }
