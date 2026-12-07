@@ -18,7 +18,7 @@ Switch styles with the picker in the bottom-right corner, or with `?style=` in t
 
 - `cozy` (default): flat pastel illustration with thick brown outlines, a sunny café wall behind the laptop.
 - `pixel`: 2D pixel art, a rainy night café with hard pixel outlines and a pixel font.
-- `3d`: a low-poly café scene in three.js, rendered at low resolution and scaled up without smoothing for a chunky pixel look. Looking down tilts the camera to the 3D keyboard.
+- `3d`: a low-poly café scene in three.js, rendered at low resolution and scaled up without smoothing for a chunky pixel look. The screen and key letters render at full resolution so they stay readable. Looking down tilts the camera to the 3D keyboard.
 - `classic`: the first prototype's look.
 
 ## Run locally

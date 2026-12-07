@@ -20,6 +20,7 @@ export type Laptop = {
   screenMesh: THREE.Mesh
   screenTexture: THREE.CanvasTexture
   screenCanvas: HTMLCanvasElement
+  crispTextures: THREE.Texture[]
   keys: Map<string, THREE.Mesh>
   keyRestY: number
   /** World-space anchor points for camera framing. */
@@ -31,7 +32,9 @@ export type Laptop = {
   dispose: () => void
 }
 
-export const SCREEN_TEX_SCALE = 0.5
+export const SCREEN_TEX_SCALE = 1
+/** Objects on this layer skip the low-res pass and render crisp at full resolution on top. */
+export const CRISP_LAYER = 1
 
 export function buildScene(): Laptop {
   const scene = new THREE.Scene()
@@ -168,15 +171,29 @@ export function buildScene(): Laptop {
   const rowZ0 = -0.15
   const sideMat = mat('#fff8ec')
   const labelCanvases: { canvas: HTMLCanvasElement; label: string; tex: THREE.CanvasTexture }[] = []
-  const makeKey = (keyId: string, label: string, w: number, x: number, z: number) => {
-    const canvas = document.createElement('canvas')
-    canvas.width = Math.round(64 * (w / k))
-    canvas.height = 64
-    const tex = new THREE.CanvasTexture(canvas)
+  const crispTextures: THREE.Texture[] = []
+  const keyTops = new Map<number, THREE.CanvasTexture>()
+  const keyTopFor = (w: number) => {
+    const width = Math.round(64 * (w / k))
+    let tex = keyTops.get(width)
+    if (tex) return tex
+    const c = document.createElement('canvas')
+    c.width = width
+    c.height = 64
+    const kc = c.getContext('2d')!
+    kc.fillStyle = '#fff8ec'
+    kc.fillRect(0, 0, width, 64)
+    kc.strokeStyle = INK
+    kc.lineWidth = 6
+    kc.strokeRect(3, 3, width - 6, 58)
+    tex = new THREE.CanvasTexture(c)
     tex.colorSpace = THREE.SRGBColorSpace
     disposables.push(tex)
-    labelCanvases.push({ canvas, label, tex })
-    const top = new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp })
+    keyTops.set(width, tex)
+    return tex
+  }
+  const makeKey = (keyId: string, label: string, w: number, x: number, z: number) => {
+    const top = new THREE.MeshToonMaterial({ map: keyTopFor(w), gradientMap: ramp })
     keyMats.push(top)
     const mesh = new THREE.Mesh(geo(new THREE.BoxGeometry(w, 0.012, k)), [sideMat, sideMat, top, sideMat, sideMat, sideMat])
     mesh.position.set(x, keyRestY, z)
@@ -185,6 +202,24 @@ export function buildScene(): Laptop {
     mesh.userData.keyId = keyId
     laptop.add(mesh)
     keys.set(keyId, mesh)
+    if (!label) return
+
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.round(128 * (w / k))
+    canvas.height = 128
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.minFilter = THREE.LinearMipmapLinearFilter
+    disposables.push(tex)
+    crispTextures.push(tex)
+    labelCanvases.push({ canvas, label, tex })
+    const labelMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false })
+    keyMats.push(labelMat)
+    const plane = new THREE.Mesh(geo(new THREE.PlaneGeometry(w, k)), labelMat)
+    plane.rotation.x = -Math.PI / 2
+    plane.position.y = 0.0062
+    plane.layers.set(CRISP_LAYER)
+    mesh.add(plane)
   }
   KEY_ROWS.forEach((row, r) => {
     const widths = row.keys.map((key) => (key === 'shift' ? k * 1.6 + 0.004 : k))
@@ -200,21 +235,17 @@ export function buildScene(): Laptop {
   const drawLabels = () => {
     for (const { canvas, label, tex } of labelCanvases) {
       const c = canvas.getContext('2d')!
-      c.fillStyle = '#fff8ec'
-      c.fillRect(0, 0, canvas.width, canvas.height)
-      c.strokeStyle = INK
-      c.lineWidth = 6
-      c.strokeRect(3, 3, canvas.width - 6, canvas.height - 6)
+      c.clearRect(0, 0, canvas.width, canvas.height)
       c.fillStyle = INK
-      c.font = `700 40px ${FONT}`
+      c.font = `700 72px ${FONT}`
       c.textAlign = 'center'
       c.textBaseline = 'middle'
-      c.fillText(label, canvas.width / 2, canvas.height / 2 + 2)
+      c.fillText(label, canvas.width / 2, canvas.height / 2 + 4)
       tex.needsUpdate = true
     }
   }
   drawLabels()
-  document.fonts.load(`700 40px ${FONT}`).then(drawLabels)
+  document.fonts.load(`700 72px ${FONT}`).then(drawLabels)
 
   const lidT = 0.014
   const lidH = laptopW * (LID_H / LID_W)
@@ -234,12 +265,13 @@ export function buildScene(): Laptop {
   const screenTexture = new THREE.CanvasTexture(screenCanvas)
   screenTexture.colorSpace = THREE.SRGBColorSpace
   screenTexture.minFilter = THREE.LinearMipmapLinearFilter
-  screenTexture.anisotropy = 4
   disposables.push(screenTexture)
-  const screenMat = new THREE.MeshBasicMaterial({ map: screenTexture, toneMapped: false })
+  crispTextures.push(screenTexture)
+  const screenMat = new THREE.MeshBasicMaterial({ map: screenTexture, toneMapped: false, fog: false })
   disposables.push(screenMat)
   const screenMesh = new THREE.Mesh(geo(new THREE.PlaneGeometry(screenW, screenH)), screenMat)
   screenMesh.position.set(0, bezelBottom + screenH / 2, lidT / 2 + 0.003)
+  screenMesh.layers.set(CRISP_LAYER)
   hinge.add(screenMesh)
 
   scene.updateMatrixWorld(true)
@@ -253,6 +285,7 @@ export function buildScene(): Laptop {
     screenMesh,
     screenTexture,
     screenCanvas,
+    crispTextures,
     keys,
     keyRestY,
     screenCenter,

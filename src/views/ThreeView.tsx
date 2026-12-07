@@ -4,15 +4,15 @@ import { SCREEN_H, SCREEN_W } from '../game/layout'
 import { hasDial, type Tile } from '../game/tiles'
 import type { Game, View } from '../game/useGame'
 import { Hud, LookZones } from '../components/Overlays'
-import { buildScene, SCREEN_TEX_SCALE, type Laptop } from '../three/buildScene'
+import { buildScene, CRISP_LAYER, SCREEN_TEX_SCALE, type Laptop } from '../three/buildScene'
 import { ENTER, FONT, drawScreen, hitTile, stepAnims, type TileAnim } from '../three/drawScreen'
 
 const FOV = 38
 const PAN_MS = 560
 const DIAL_STEP = 16
 const WHEEL_STEP = 40
-/** Each rendered pixel covers this many CSS pixels, so the frame is roughly 420 px tall. */
-const pixelSizeFor = (h: number) => Math.max(2, Math.round(h / 420))
+/** Each scene pixel covers this many CSS pixels, so the café renders roughly 300 px tall. */
+const pixelSizeFor = (h: number) => Math.max(2, Math.round(h / 300))
 
 type Pose = { pos: THREE.Vector3; target: THREE.Vector3 }
 
@@ -83,8 +83,20 @@ export function ThreeView({ game }: { game: Game }) {
     const renderer = new THREE.WebGLRenderer({ antialias: false })
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.BasicShadowMap
+    renderer.shadowMap.autoUpdate = false
+    renderer.autoClear = false
+    const maxAniso = renderer.capabilities.getMaxAnisotropy()
+    for (const tex of laptop.crispTextures) tex.anisotropy = maxAniso
     const canvas = renderer.domElement
-    canvas.style.imageRendering = 'pixelated'
+
+    // The café renders into a small target that is blown up with nearest sampling; the screen and
+    // key labels then draw at full resolution on top so text stays sharp.
+    const lowRes = new THREE.WebGLRenderTarget(1, 1, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter })
+    const blitScene = new THREE.Scene()
+    const blitCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
+    const blitMat = new THREE.MeshBasicMaterial({ map: lowRes.texture, depthTest: false, depthWrite: false })
+    const blitGeo = new THREE.PlaneGeometry(2, 2)
+    blitScene.add(new THREE.Mesh(blitGeo, blitMat))
     canvas.style.touchAction = 'none'
     canvas.style.display = 'block'
     host.appendChild(canvas)
@@ -101,8 +113,10 @@ export function ThreeView({ game }: { game: Game }) {
     const resize = () => {
       const w = host.clientWidth
       const h = host.clientHeight
-      renderer.setPixelRatio(1 / pixelSizeFor(h))
+      const px = pixelSizeFor(h)
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
       renderer.setSize(w, h)
+      lowRes.setSize(Math.ceil(w / px), Math.ceil(h / px))
       camera.aspect = w / h
       camera.updateProjectionMatrix()
       from = to = poseFor(view, laptop, w / h)
@@ -281,7 +295,8 @@ export function ThreeView({ game }: { game: Game }) {
         const key = laptop.keys.get(gh.keyId)
         if (!key) continue
         const tex = makeGhostTexture(gh.char)
-        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.045, 0.056), new THREE.MeshBasicMaterial({ map: tex, transparent: true }))
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.045, 0.056), new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: false }))
+        mesh.layers.set(CRISP_LAYER)
         mesh.position.copy(key.getWorldPosition(new THREE.Vector3()))
         laptop.scene.add(mesh)
         ghosts.set(gh.id, { mesh, start: now })
@@ -304,7 +319,20 @@ export function ThreeView({ game }: { game: Game }) {
         m.opacity = p < 0.15 ? p / 0.15 : 1 - (p - 0.15) / 0.85
       }
 
+      renderer.shadowMap.needsUpdate = true
+      camera.layers.set(0)
+      renderer.setRenderTarget(lowRes)
+      renderer.clear()
       renderer.render(laptop.scene, camera)
+      renderer.setRenderTarget(null)
+      renderer.clear()
+      renderer.render(blitScene, blitCam)
+      renderer.clearDepth()
+      camera.layers.set(CRISP_LAYER)
+      const bg = laptop.scene.background
+      laptop.scene.background = null
+      renderer.render(laptop.scene, camera)
+      laptop.scene.background = bg
     }
     frame = requestAnimationFrame(loop)
 
@@ -338,6 +366,9 @@ export function ThreeView({ game }: { game: Game }) {
         ;(gh.mesh.material as THREE.Material).dispose()
       }
       laptop.dispose()
+      lowRes.dispose()
+      blitMat.dispose()
+      blitGeo.dispose()
       renderer.dispose()
       canvas.remove()
     }
