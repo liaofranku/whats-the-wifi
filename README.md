@@ -4,6 +4,8 @@ A browser prototype of a café minigame. A customer hands you their laptop with 
 
 ![Four customers: a homophone, lookalike digits, swapped letters with a missed first try, and a missing letter typed on the keyboard](docs/showcase.gif)
 
+**Play it in your browser:** [game only](https://stackblitz.com/github/frank-liao-fru/whats-the-wifi?view=preview) or [with the code](https://stackblitz.com/github/frank-liao-fru/whats-the-wifi) on StackBlitz. The first load installs packages in your browser, so give it a few seconds. Works best in Chrome or Edge on a desktop.
+
 Each letter they typed is a tile inside a dotted password box:
 
 - **Drag** a tile to move it. Tiles can go anywhere on the screen.
