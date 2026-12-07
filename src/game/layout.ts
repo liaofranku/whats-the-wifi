@@ -3,8 +3,8 @@ export const SCREEN_H = 900
 export const BEZEL = 34
 export const LID_W = SCREEN_W + BEZEL * 2
 export const LID_H = SCREEN_H + BEZEL * 2
-export const DECK_W = 1640
-export const DECK_H = 600
+export const DECK_W = LID_W
+export const DECK_H = 540
 export const WORLD_W = DECK_W
 export const WORLD_H = LID_H + DECK_H
 

@@ -10,7 +10,7 @@ type Props = {
   onKey: (keyId: string) => void
 }
 
-const K = 96
+const K = 88
 const GAP = 12
 const ROWS: { keys: string[]; indent: number }[] = [
   { keys: [...'1234567890'], indent: 0 },

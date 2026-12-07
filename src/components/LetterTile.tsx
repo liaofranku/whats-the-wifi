@@ -45,8 +45,6 @@ export function LetterTile(props: Props) {
 
   const onFaceDown = (e: PointerEvent<HTMLDivElement>) => {
     if (locked || e.button !== 0) return
-    // Keep keyboard focus where it was, so arrow keys still pan the camera after a drag.
-    e.preventDefault()
     e.currentTarget.setPointerCapture(e.pointerId)
     const p = toDesign(e.clientX, e.clientY)
     grab.current = { x: p.x - tile.x, y: p.y - tile.y }
