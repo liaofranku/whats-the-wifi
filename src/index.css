@@ -335,7 +335,6 @@ body {
 .ui-hint {
   background: rgb(20 14 10 / 0.62);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgb(255 236 210 / 0.16);
   color: #fdf1df;
 }
@@ -544,7 +543,6 @@ body {
 }
 .blur-peek {
   backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
 }
 
 .pulse-red {
