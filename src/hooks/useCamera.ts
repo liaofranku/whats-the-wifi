@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { LID_H, LID_W, WORLD_H, WORLD_W } from '../game/layout'
+import type { View } from '../game/useGame'
 
-export type View = 'screen' | 'keyboard'
-
-function useViewportSize() {
+export function useViewportSize() {
   const [size, setSize] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }))
   useEffect(() => {
     const onResize = () => setSize({ w: window.innerWidth, h: window.innerHeight })

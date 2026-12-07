@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { FACE_H, FACE_W } from '../game/layout'
-
-export type Ghost = { id: number; keyId: string; char: string }
+import { KEY_ROWS } from '../game/keyLayout'
+import type { Ghost } from '../game/useGame'
 
 type Props = {
   enabled: boolean
@@ -13,12 +13,6 @@ type Props = {
 
 const K = 88
 const GAP = 12
-const ROWS: { keys: string[]; indent: number }[] = [
-  { keys: [...'1234567890'], indent: 0 },
-  { keys: [...'qwertyuiop'], indent: K * 0.35 },
-  { keys: [...'asdfghjkl'], indent: K * 0.6 },
-  { keys: ['shift', ...'zxcvbnm'], indent: 0 },
-]
 
 export function Keyboard({ enabled, shift, pressedKey, ghosts, onKey }: Props) {
   const label = (k: string) => (k.length === 1 && shift ? k.toUpperCase() : k)
@@ -58,8 +52,8 @@ export function Keyboard({ enabled, shift, pressedKey, ghosts, onKey }: Props) {
 
   return (
     <div className="flex flex-col items-center" style={{ gap: GAP, pointerEvents: enabled ? undefined : 'none' }} aria-hidden={!enabled}>
-      {ROWS.map((row, i) => (
-        <div key={i} className="flex" style={{ gap: GAP, marginLeft: row.indent }}>
+      {KEY_ROWS.map((row, i) => (
+        <div key={i} className="flex" style={{ gap: GAP, marginLeft: row.indent * K }}>
           {row.keys.map((k) => key(k, k === 'shift' ? K * 1.6 : K))}
         </div>
       ))}

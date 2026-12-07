@@ -43,6 +43,15 @@ Notes to share. Based on Rooi's "What's the Wifi?" devlog post (Patreon, Nov 19 
 - Time limit: 10 s + 1.5 s per required edit, capped at 20 s.
 - Outside the laptop, a speech bubble shows the customer's excuse and a sticky note shows today's password.
 
+## Art style variations
+
+All four share one game. Switch with the picker in the corner or `?style=`.
+
+- **Cozy** (default): flat pastel fills, thick brown outlines, flat offset shadows, rounded type (Fredoka). Sunny café wall, window, shelf, pendant lamp. Closest to Unpacking or A Little to the Left.
+- **Pixel**: 2D pixel art. Hard outlines with notched corners, pixel font (Pixelify Sans), rainy night café with a neon sign. Closest to Coffee Talk.
+- **3D pixel**: low-poly, cel-shaded café in three.js, rendered at about 1/2 resolution and scaled up without smoothing. Looking down is a real camera tilt to a 3D keyboard. Trade-off: letters on the screen are small and soft at this resolution.
+- **Original**: the first prototype's look, kept for comparison.
+
 ## Open questions
 
 - Should a wrong Enter cost something (time, patience, a try), or stay free while the timer runs?

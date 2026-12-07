@@ -1,0 +1,319 @@
+/* Cozy: flat pastel fills, thick brown outlines, flat offset shadows, rounded type. */
+[data-theme='cozy'] {
+  --ink: #5a3e2b;
+  --ink-soft: rgb(90 62 43 / 0.22);
+  --cream: #fff8ec;
+  --paper: #fdf0dc;
+  --sage: #b5d3ae;
+  --sage-deep: #7fa77a;
+  --rose: #f1a597;
+  --butter: #f9db7f;
+  --sky: #cfe6f3;
+  --sky-deep: #6fa8d6;
+  --wood: #d39b65;
+  --cozy-font: 'Fredoka Variable', 'Inter Variable', sans-serif;
+}
+[data-theme='cozy'] body {
+  background: #f3dcc4;
+  font-family: var(--cozy-font);
+  color: var(--ink);
+}
+
+[data-theme='cozy'] .ui-chip,
+[data-theme='cozy'] .ui-hint,
+[data-theme='cozy'] .ui-switcher {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink-soft);
+  backdrop-filter: none;
+}
+[data-theme='cozy'] .ui-chip {
+  border-radius: 18px;
+}
+[data-theme='cozy'] .ui-chip-eyebrow,
+[data-theme='cozy'] .ui-bubble-name,
+[data-theme='cozy'] .ui-eyebrow {
+  color: #b27c55;
+  letter-spacing: 0.1em;
+}
+[data-theme='cozy'] .ui-chip-text {
+  font-size: 15px;
+  font-weight: 600;
+}
+[data-theme='cozy'] .ui-bubble {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink-soft);
+}
+[data-theme='cozy'] .ui-bubble::after {
+  bottom: -10px;
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+[data-theme='cozy'] .ui-bubble-text {
+  font-weight: 500;
+}
+[data-theme='cozy'] .ui-note {
+  background: var(--butter);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink-soft);
+}
+[data-theme='cozy'] .ui-note::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 54px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgb(255 255 255 / 0.55);
+  border: 2px solid rgb(90 62 43 / 0.35);
+}
+[data-theme='cozy'] .ui-note-text {
+  font-family: var(--cozy-font);
+  font-weight: 600;
+}
+[data-theme='cozy'] .ui-backdrop {
+  background: rgb(90 62 43 / 0.35);
+  backdrop-filter: blur(3px);
+}
+[data-theme='cozy'] .ui-card {
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 30px;
+  color: var(--ink);
+  box-shadow: 0 9px 0 var(--ink-soft);
+}
+[data-theme='cozy'] .ui-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+[data-theme='cozy'] .ui-body {
+  color: #7a5b45;
+  font-weight: 450;
+}
+[data-theme='cozy'] .ui-body b {
+  color: var(--ink);
+}
+[data-theme='cozy'] .ui-code {
+  background: var(--butter);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-family: var(--cozy-font);
+  color: var(--ink);
+}
+[data-theme='cozy'] .ui-list li + li {
+  border-top: 2px dashed #ead3b6;
+}
+[data-theme='cozy'] .ui-muted {
+  font-family: var(--cozy-font);
+  color: #a98466;
+}
+[data-theme='cozy'] .ui-ok {
+  color: #5b9a55;
+}
+[data-theme='cozy'] .ui-bad {
+  color: #d0705f;
+}
+[data-theme='cozy'] .ui-btn {
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--sage-deep);
+  color: var(--cream);
+  font-size: 17px;
+  box-shadow: 0 5px 0 var(--ink);
+}
+[data-theme='cozy'] .ui-btn:hover {
+  background: #8db487;
+}
+[data-theme='cozy'] .ui-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+[data-theme='cozy'] .ui-badge {
+  background: var(--sky);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+[data-theme='cozy'] .ui-switcher button.is-on {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+/* Laptop */
+[data-theme='cozy'] .lid {
+  background: var(--sage);
+  border: 7px solid var(--ink);
+  border-radius: 48px 48px 26px 26px;
+  box-shadow: 0 16px 0 var(--ink-soft);
+}
+[data-theme='cozy'] .lid::after {
+  content: '♥';
+  position: absolute;
+  right: 22px;
+  bottom: -4px;
+  font-size: 26px;
+  color: var(--rose);
+  text-shadow: 0 0 0 var(--ink);
+}
+[data-theme='cozy'] .screen {
+  border: 6px solid var(--ink);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 20% 0%, #fff6e9 0%, transparent 55%),
+    linear-gradient(160deg, #fdf1e4 0%, #f8e8e6 55%, #efe6f3 100%);
+}
+[data-theme='cozy'] .screen-decor {
+  background-image: radial-gradient(circle, rgb(90 62 43 / 0.06) 2.5px, transparent 3px);
+  background-size: 44px 44px;
+}
+[data-theme='cozy'] .deck {
+  background: #c5dfbf;
+  border: 7px solid var(--ink);
+  border-radius: 18px 18px 60px 60px;
+  box-shadow: 0 18px 0 var(--ink-soft);
+}
+[data-theme='cozy'] .keycap {
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  color: var(--ink);
+  font-family: var(--cozy-font);
+  font-weight: 600;
+  box-shadow: 0 7px 0 #8fb38a;
+}
+[data-theme='cozy'] .keycap:hover {
+  background: #fffdf6;
+}
+[data-theme='cozy'] .keycap.is-pressed {
+  transform: translateY(5px);
+  background: var(--butter);
+  box-shadow: 0 2px 0 #8fb38a;
+}
+[data-theme='cozy'] .keycap.is-on {
+  background: var(--sky);
+}
+
+/* Screen UI */
+[data-theme='cozy'] .countdown {
+  font-family: var(--cozy-font);
+  font-size: 50px;
+  font-weight: 700;
+  color: var(--ink);
+}
+[data-theme='cozy'] .countdown.is-urgent {
+  color: #d0705f;
+}
+[data-theme='cozy'] .screen-label {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ink);
+}
+[data-theme='cozy'] .screen-msg {
+  font-size: 28px;
+  font-weight: 600;
+}
+[data-theme='cozy'] .screen-msg.is-ok {
+  color: #5b9a55;
+}
+[data-theme='cozy'] .screen-msg.is-bad {
+  color: #d0705f;
+}
+[data-theme='cozy'] .screen-msg.is-muted {
+  color: #a98466;
+}
+[data-theme='cozy'] .enter-btn {
+  border: 5px solid var(--ink);
+  border-radius: 26px;
+  background: var(--rose);
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 700;
+  box-shadow: 0 7px 0 var(--ink);
+}
+[data-theme='cozy'] .enter-btn:hover:not(:disabled) {
+  background: #f5b3a6;
+}
+[data-theme='cozy'] .enter-btn:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+[data-theme='cozy'] .wifi-icon {
+  color: #c4ab92;
+}
+[data-theme='cozy'] .wifi-icon.is-on {
+  color: var(--sage-deep);
+}
+[data-theme='cozy'] .input-area {
+  border: 6px dotted #d1b08f;
+  border-radius: 36px;
+  background: rgb(255 255 255 / 0.5);
+}
+[data-theme='cozy'] .input-area.is-hot {
+  border-color: var(--sky-deep);
+  background: rgb(207 230 243 / 0.35);
+}
+[data-theme='cozy'] .input-area.is-success {
+  border-color: var(--sage-deep);
+  background: rgb(181 211 174 / 0.3);
+}
+[data-theme='cozy'] .input-area.is-shaking {
+  border-color: #d0705f;
+}
+
+/* Tiles */
+[data-theme='cozy'] .tile-face {
+  background: var(--cream);
+  border: calc(4px * var(--s)) solid var(--ink);
+  border-radius: calc(15px * var(--s));
+  box-shadow: 0 calc(6px * var(--s)) 0 #e3c39c;
+  font-family: var(--cozy-font);
+  font-weight: 600;
+  font-size: calc(42px * var(--s));
+  color: var(--ink);
+}
+[data-theme='cozy'] .tile-face.is-typed {
+  background: var(--sky);
+  box-shadow: 0 calc(6px * var(--s)) 0 #a9cde2;
+  color: var(--ink);
+}
+[data-theme='cozy'] .tile-face.is-success {
+  background: #dcefd4;
+  box-shadow: 0 calc(6px * var(--s)) 0 #a6cf9e;
+  color: var(--ink);
+}
+[data-theme='cozy'] .tile.is-dragging .tile-lift {
+  filter: drop-shadow(0 calc(10px * var(--s)) 0 rgb(90 62 43 / 0.18));
+}
+[data-theme='cozy'] .tile-space {
+  color: rgb(90 62 43 / 0.3);
+}
+[data-theme='cozy'] .dial {
+  width: calc(20px * var(--s));
+  height: calc(58px * var(--s));
+  margin-left: calc(-4px * var(--s));
+  border: calc(3.5px * var(--s)) solid var(--ink);
+  border-radius: calc(10px * var(--s));
+  background:
+    linear-gradient(180deg, rgb(90 62 43 / 0.35) 0%, transparent 30%, transparent 70%, rgb(90 62 43 / 0.35) 100%),
+    var(--wood);
+  box-shadow: 0 calc(5px * var(--s)) 0 #e3c39c;
+}
+[data-theme='cozy'] .dial::before,
+[data-theme='cozy'] .dial::after {
+  width: calc(2px * var(--s));
+  background: repeating-linear-gradient(180deg, rgb(90 62 43 / 0.45) 0 calc(2px * var(--s)), transparent calc(2px * var(--s)) calc(6px * var(--s)));
+}
+[data-theme='cozy'] .dial-stack {
+  font-family: var(--cozy-font);
+  color: var(--cream);
+}
+[data-theme='cozy'] .dial-stack .current {
+  background: rgb(255 248 236 / 0.25);
+  border-color: rgb(255 248 236 / 0.55);
+}

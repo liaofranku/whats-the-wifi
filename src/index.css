@@ -329,18 +329,237 @@ body {
   transform: translateY(-2px);
 }
 
-.hud-glass {
+/* Overlay and screen UI, original look. Themes override these. */
+.hud-glass,
+.ui-chip,
+.ui-hint,
+.ui-switcher {
   background: rgb(20 14 10 / 0.62);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgb(255 236 210 / 0.16);
   color: #fdf1df;
 }
-
-.sticky-note {
+.ui-chip {
+  border-radius: 16px;
+}
+.ui-chip-eyebrow,
+.ui-bubble-name,
+.ui-note-eyebrow,
+.ui-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.ui-chip-eyebrow {
+  color: rgb(245 217 176 / 0.7);
+}
+.ui-chip-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+.ui-bubble {
+  border-radius: 16px;
+  background: #fffaf1;
+  color: #2b2118;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.25);
+}
+.ui-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 32px;
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  background: inherit;
+}
+.ui-bubble-name {
+  color: #9a7b57;
+}
+.ui-bubble-text {
+  line-height: 1.35;
+}
+.ui-note {
+  border-radius: 2px;
+  color: #4a3b12;
   background: linear-gradient(180deg, #fff59a 0%, #ffe86b 100%);
   box-shadow: 0 8px 18px rgb(0 0 0 / 0.3);
   transform: rotate(3deg);
+}
+.ui-note-eyebrow {
+  opacity: 0.7;
+}
+.ui-note-text {
+  font-family: var(--font-hand);
+  line-height: 1.2;
+}
+.ui-backdrop {
+  background: rgb(20 12 6 / 0.55);
+  backdrop-filter: blur(2px);
+}
+.ui-card {
+  border-radius: 24px;
+  background: #fffaf1;
+  color: #2b2118;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+.ui-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #9a7b57;
+}
+.ui-title {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ui-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5b4a3a;
+}
+.ui-body b {
+  font-weight: 600;
+  color: #2b2118;
+}
+.ui-code {
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: #ffef8a;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #3b2d20;
+}
+.ui-list li + li {
+  border-top: 1px solid #eadfcd;
+}
+.ui-muted {
+  font-family: var(--font-mono);
+  color: #8a7560;
+}
+.ui-ok {
+  color: #2f9e62;
+}
+.ui-bad {
+  color: #c0503f;
+}
+.ui-btn {
+  border-radius: 16px;
+  background: #2f2a24;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 3px 0 #16130f;
+  transition: background 120ms ease, transform 80ms ease;
+}
+.ui-btn:hover {
+  background: #40392f;
+}
+.ui-btn:active {
+  transform: translateY(2px);
+}
+.ui-hint {
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.ui-badge {
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: #8fb0ff;
+  color: #14203d;
+  font-size: 11px;
+  font-weight: 600;
+}
+.ui-switcher {
+  border-radius: 999px;
+}
+.ui-switcher button {
+  border-radius: 999px;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.75;
+}
+.ui-switcher button.is-on {
+  background: #fdf1df;
+  color: #2b2118;
+  opacity: 1;
+}
+
+.countdown {
+  font-family: var(--font-mono);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #5b5146;
+}
+.countdown.is-urgent {
+  color: #d6453a;
+}
+.screen-label {
+  font-size: 30px;
+  font-weight: 500;
+  color: #5b5146;
+}
+.screen-msg {
+  font-size: 26px;
+  font-weight: 500;
+}
+.screen-msg.is-ok {
+  color: #2f9e62;
+}
+.screen-msg.is-muted {
+  color: #8d8476;
+}
+.screen-msg.is-bad {
+  color: #d6453a;
+}
+.enter-btn {
+  border-radius: 24px;
+  background: #2f2a24;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+  box-shadow: 0 4px 0 #16130f;
+  transition: background 120ms ease, transform 80ms ease;
+}
+.enter-btn:hover:not(:disabled) {
+  background: #40392f;
+}
+.enter-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #16130f;
+}
+.enter-btn:disabled {
+  opacity: 0.4;
+}
+.wifi-icon {
+  color: #8d8476;
+}
+.wifi-icon.is-on {
+  color: #2f9e62;
+}
+.screen-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scene-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.scene-decor svg {
+  width: 100%;
+  height: 100%;
+}
+.blur-peek {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .pulse-red {
